@@ -96,4 +96,11 @@ public class ProdutoService {
                 .mapToDouble(Produto::getPreco)
                 .reduce(0, (p1, p2) -> p1 + p2);
     }
+
+    public List<String> todasTagsUnicas(List<Produto> produtos) {
+        return produtos.stream()
+                .flatMap(produto -> produto.getTags().stream())
+                .distinct()
+                .collect(Collectors.toList());
+    }
 }

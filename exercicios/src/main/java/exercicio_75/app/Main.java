@@ -3,6 +3,7 @@ package exercicio_75.app;
 import exercicio_75.model.Produto;
 import exercicio_75.service.ProdutoService;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -10,14 +11,29 @@ import java.util.Optional;
 public class Main {
     public static void main(String[] args) {
         List<Produto> produtos = List.of(
-                new Produto("Mouse Gamer", 150.00, "Periféricos"),
-                new Produto("Mousepad", 45.00, "Acessórios"),
-                new Produto("Teclado Mecânico", 320.00, "Periféricos"),
-                new Produto("Cabo HDMI", 35.00, "Acessórios"),
-                new Produto("Monitor 24", 850.00, "Monitores"),
-                new Produto("Fone de Ouvido", 80.00, "Áudio"),
-                new Produto("Webcam Full HD", 210.00, "Periféricos"),
-                new Produto("Suporte para Notebook", 90.00, "Acessórios")
+                new Produto("Mouse Gamer", 150.00, "Periféricos",
+                        List.of("gamer", "sem fio", "ergonômico")),
+
+                new Produto("Mousepad", 45.00, "Acessórios",
+                        List.of("antiderrapante", "grande")),
+
+                new Produto("Teclado Mecânico", 320.00, "Periféricos",
+                        List.of("mecânico", "ergonômico", "gamer", "RGB")),
+
+                new Produto("Cabo HDMI", 35.00, "Acessórios",
+                        List.of("conectividade", "vídeo", "4K")),
+
+                new Produto("Monitor 24", 850.00, "Monitores",
+                        List.of("4K", "60Hz", "LED", "video")),
+
+                new Produto("Fone de Ouvido", 80.00, "Áudio",
+                        List.of("áudio", "estéreo", "com fio")),
+
+                new Produto("Webcam Full HD", 210.00, "Periféricos",
+                        List.of("Full HD", "vídeo", "USB")),
+
+                new Produto("Suporte para Notebook", 90.00, "Acessórios",
+                        List.of("ergonômico", "ajustável"))
         );
 
         ProdutoService service = new ProdutoService();
@@ -25,7 +41,7 @@ public class Main {
         System.out.println(service.produtoPrecoFormatado(produtos));
         System.out.println(service.perifericosPorPreco(produtos, "Periféricos"));
 
-        Map contagemCategoria = service.contagemPorCategoria(produtos);
+        Map<String, Long> contagemCategoria = service.contagemPorCategoria(produtos);
         System.out.println(contagemCategoria);
 
         Map<String, Double> precoMedioCategoria = service.precoMedioPorCategoria(produtos);
@@ -69,6 +85,9 @@ public class Main {
 
         double somarPrecosComReduce = service.somarPrecosComReduce(produtos);
         System.out.println(somarPrecosComReduce);
+
+        List<String> todasTagsUnicas = service.todasTagsUnicas(produtos);
+        System.out.println(todasTagsUnicas);
 
     }
 }
