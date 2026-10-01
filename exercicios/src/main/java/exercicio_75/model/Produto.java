@@ -20,6 +20,7 @@ public class Produto {
         this.nome = nome;
         this.preco = preco;
         this.categoria = categoria;
+        this.tags = new ArrayList<>();
     }
 
     public String getNome() {
