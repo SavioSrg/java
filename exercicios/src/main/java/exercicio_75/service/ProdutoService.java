@@ -103,4 +103,15 @@ public class ProdutoService {
                 .distinct()
                 .collect(Collectors.toList());
     }
+
+    public Map<String, Double> nomeParaPreco(List<Produto> produtos) {
+        return produtos.stream()
+                .collect(Collectors.toMap(Produto::getNome, Produto::getPreco, (p1, p2) -> p1));
+    }
+
+    public DoubleSummaryStatistics estatisticasDePreco(List<Produto> produtos) {
+        return produtos.stream()
+                .mapToDouble(Produto::getPreco)
+                .summaryStatistics();
+    }
 }

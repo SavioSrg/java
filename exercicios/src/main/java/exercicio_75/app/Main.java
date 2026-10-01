@@ -3,10 +3,7 @@ package exercicio_75.app;
 import exercicio_75.model.Produto;
 import exercicio_75.service.ProdutoService;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
@@ -31,6 +28,9 @@ public class Main {
 
                 new Produto("Webcam Full HD", 210.00, "Periféricos",
                         List.of("Full HD", "vídeo", "USB")),
+
+                new Produto("Suporte para Notebook", 90.00, "Acessórios",
+                        List.of("ergonômico", "ajustável")),
 
                 new Produto("Suporte para Notebook", 90.00, "Acessórios",
                         List.of("ergonômico", "ajustável"))
@@ -89,5 +89,14 @@ public class Main {
         List<String> todasTagsUnicas = service.todasTagsUnicas(produtos);
         System.out.println(todasTagsUnicas);
 
-    }
+        Map<String, Double> nomeParaPreco = service.nomeParaPreco(produtos);
+        System.out.println(nomeParaPreco);
+
+        DoubleSummaryStatistics estatisticaDePreco = service.estatisticasDePreco(produtos);
+        System.out.println(estatisticaDePreco);
+
+        System.out.println(estatisticaDePreco.getMax());
+        System.out.println(estatisticaDePreco.getAverage());
+        System.out.println(estatisticaDePreco.getCount());
+        }
 }
